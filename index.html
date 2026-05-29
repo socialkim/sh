@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH공사 미래전략 워크숍 · 실습 가이드</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B3A5C;--navy-deep:#0F1B2D;--blue:#2964FF;--blue-deep:#1E3FB0;--blue-light:#DCE7FF;
+  --coral:#FF5A4F;--coral-bg:#FFE9E7;--gold:#F5B400;--gold-bg:#FBF3E0;
+  --magenta:#E8358C;--magenta-bg:#FBE3EF;--purple:#6B47DC;--purple-bg:#EDE7F9;
+  --teal:#1A8A7D;--teal-bg:#E6F5F3;--green:#2D8A4E;--green-bg:#E8F5ED;
+  --ink:#181818;--charcoal:#2A2A2A;--slate:#555;--steel:#7A7A7A;--stone:#9A9A9A;--muted:#B8B8B8;
+  --hairline:#E5E5E5;--surface:#F4F4F4;--surface-sf:#FAFAFA;--canvas:#FFF;
+  --radius:14px;--radius-sm:8px;--radius-pill:999px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 14px rgba(0,0,0,.07);
+  --font:'Pretendard Variable',-apple-system,system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{font-family:var(--font);background:var(--surface-sf);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--navy-deep) 0%,#152238 60%,var(--navy) 100%);padding:36px 20px 32px;text-align:center;position:relative;overflow:hidden;color:#fff}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:var(--coral);opacity:.15;border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-80px;left:15%;width:280px;height:280px;background:var(--blue);opacity:.10;border-radius:50%}
+.hero-inner{position:relative;z-index:1;max-width:960px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);border-radius:var(--radius-pill);padding:5px 16px;font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.3px;margin-bottom:14px}
+.hero h1{font-size:clamp(22px,5vw,32px);font-weight:800;margin-bottom:6px;letter-spacing:-.02em;line-height:1.25}
+.hero .subtitle{font-size:clamp(13px,2.4vw,16px);color:rgba(255,255,255,.72);font-weight:500;margin-bottom:18px}
+.hero-meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.6);font-weight:500}
+.hero-meta span{display:inline-flex;align-items:center;gap:5px}
+.hero-meta b{color:#fff;font-weight:600}
+
+/* Tabs */
+.tabbar{background:#fff;border-bottom:1px solid var(--hairline);position:sticky;top:0;z-index:100;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.tabs{max-width:960px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:14px 14px;font-size:13px;font-weight:600;color:var(--steel);background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;font-family:var(--font);white-space:nowrap;transition:all .15s}
+.tab:hover{color:var(--charcoal)}
+.tab.active{color:var(--coral);border-bottom-color:var(--coral)}
+
+/* Main */
+.main{max-width:960px;margin:0 auto;padding:20px 16px 80px}
+.panel{display:none}
+.panel.active{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Section head */
+.section-head{display:flex;align-items:flex-start;gap:12px;margin:4px 0 16px}
+.section-num{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#fff;flex-shrink:0;letter-spacing:-.5px}
+.section-head h2{font-size:1.28rem;font-weight:800;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.section-head p{font-size:.9rem;color:var(--steel);margin-top:3px;line-height:1.55;font-weight:500}
+
+/* Info box */
+.info{background:var(--coral-bg);border-left:3px solid var(--coral);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:13px 15px;font-size:.86rem;color:var(--charcoal);margin-bottom:16px;line-height:1.7}
+.info b{color:var(--coral);font-weight:700}
+.info.navy{background:#EFF3F8;border-left-color:var(--navy)}
+.info.navy b{color:var(--navy)}
+.info.gold{background:var(--gold-bg);border-left-color:var(--gold)}
+.info.gold b{color:#9A7520}
+
+/* Workflow */
+.workflow{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);padding:13px 14px;margin-bottom:16px}
+.workflow h3{font-size:.74rem;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+.wf-steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wf-step{display:inline-flex;align-items:center;padding:5px 11px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;background:var(--blue-light);color:var(--blue-deep)}
+.wf-arrow{font-size:13px;color:var(--muted);font-weight:700}
+
+/* Bigquote */
+.bigquote{background:linear-gradient(135deg,var(--navy-deep),#152238);color:#fff;border-radius:var(--radius);padding:20px 20px 22px;margin:12px 0 18px;position:relative;overflow:hidden}
+.bigquote::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:var(--coral);opacity:.18;border-radius:50%}
+.bigquote .tag{position:relative;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:10px;text-transform:uppercase}
+.bigquote h3{position:relative;font-size:1.02rem;font-weight:800;line-height:1.45;margin-bottom:10px;letter-spacing:-.01em}
+.bigquote p{position:relative;font-size:.84rem;color:rgba(255,255,255,.7);line-height:1.6}
+
+/* Prompt card */
+.pcard{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);margin-bottom:11px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.pcard:hover{border-color:#ccc;box-shadow:var(--shadow-md)}
+.pcard-head{display:flex;align-items:center;gap:9px;padding:13px 15px 7px;flex-wrap:wrap}
+.step-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:var(--radius-sm);flex-shrink:0;letter-spacing:.04em}
+.tag-blue{background:var(--blue-light);color:var(--blue-deep)}
+.tag-coral{background:var(--coral-bg);color:var(--coral)}
+.tag-navy{background:#E0E7F0;color:var(--navy)}
+.tag-gold{background:var(--gold-bg);color:#9A7520}
+.tag-magenta{background:var(--magenta-bg);color:#A82368}
+.tag-purple{background:var(--purple-bg);color:#4A2D80}
+.tag-teal{background:var(--teal-bg);color:#0D6B61}
+.tag-green{background:var(--green-bg);color:#1B6B35}
+.pcard-title{font-size:.93rem;font-weight:700;flex:1;color:var(--ink);letter-spacing:-.01em;min-width:140px}
+.tool-pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:var(--radius-pill);background:var(--surface);color:var(--steel);flex-shrink:0}
+.copy-btn{flex-shrink:0;width:32px;height:32px;border-radius:var(--radius-sm);border:1px solid var(--hairline);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--steel)}
+.copy-btn:hover{background:var(--coral-bg);border-color:var(--coral);color:var(--coral)}
+.copy-btn.copied{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.copy-btn svg{width:15px;height:15px}
+.pcard-body{padding:4px 15px 13px}
+.prompt{font-size:.84rem;line-height:1.72;color:var(--charcoal);background:var(--surface-sf);border:1px solid var(--hairline);border-radius:var(--radius-sm);padding:12px 13px;white-space:pre-wrap;word-break:keep-all;font-family:var(--font);cursor:pointer;position:relative;transition:border-color .2s,background .2s}
+.prompt:hover{border-color:var(--coral);background:#fff}
+.prompt::after{content:'탭하여 복사';position:absolute;top:7px;right:9px;font-size:10px;color:var(--muted);opacity:0;transition:opacity .2s;font-weight:500}
+.prompt:hover::after{opacity:.7}
+.prompt-emphasis{color:var(--coral);font-weight:700;background:#fff}
+.prompt-emphasis:hover{background:#fff;border-color:var(--coral)}
+
+/* Compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:560px){.compare{grid-template-columns:1fr}}
+.cmp{background:#fff;border:1.5px solid var(--hairline);border-radius:var(--radius);padding:15px 14px}
+.cmp.q{background:var(--surface-sf)}
+.cmp.b{border-color:var(--coral);background:var(--coral-bg)}
+.cmp-label{font-size:10.5px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.cmp.b .cmp-label{color:var(--coral)}
+.cmp-headline{font-size:1.04rem;font-weight:800;color:var(--slate);line-height:1.3;letter-spacing:-.01em;margin-bottom:10px}
+.cmp.b .cmp-headline{color:var(--ink)}
+.cmp ul{list-style:none}
+.cmp li{font-size:.81rem;color:var(--steel);padding-left:13px;position:relative;margin-bottom:5px;line-height:1.55}
+.cmp li::before{content:'·';position:absolute;left:3px;color:var(--muted);font-weight:700}
+.cmp.b li{color:var(--charcoal)}
+.cmp.b li::before{color:var(--coral)}
+
+/* Step list */
+.steplist{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.step-item{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);padding:12px 14px;display:flex;gap:11px;align-items:flex-start}
+.step-no{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:-.5px}
+.step-text{font-size:.89rem;color:var(--charcoal);line-height:1.55;font-weight:500}
+.step-text b{color:var(--coral);font-weight:700}
+
+/* App links */
+.app-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.app-link{display:inline-flex;align-items:center;gap:5px;padding:9px 15px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;transition:opacity .2s,transform .15s}
+.app-link:active{transform:scale(.96)}
+.app-link:hover{opacity:.88}
+.app-link.gpt{background:linear-gradient(135deg,#10A37F,#0E8E6F)}
+.app-link.gem{background:linear-gradient(135deg,#1A73E8,#4285F4)}
+.app-link.claude{background:linear-gradient(135deg,#C96340,#A8512F)}
+
+/* Apply grid */
+.apply-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(max-width:560px){.apply-grid{grid-template-columns:1fr}}
+.apply-card{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);padding:0;cursor:pointer;transition:all .2s;overflow:hidden;text-align:left;font-family:var(--font);position:relative;width:100%}
+.apply-card:hover{border-color:#ccc;box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.apply-card.active{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,90,79,.18)}
+.apply-side{height:5px;width:100%}
+.apply-body{padding:13px 14px 14px}
+.apply-num{font-size:10.5px;font-weight:700;letter-spacing:.08em;margin-bottom:3px}
+.apply-name{font-size:1rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+.apply-desc{font-size:.79rem;color:var(--steel);line-height:1.5}
+.apply-arrow{position:absolute;top:14px;right:14px;color:var(--muted);font-size:16px;transition:transform .2s;line-height:1}
+.apply-card.active .apply-arrow{transform:rotate(90deg);color:var(--coral)}
+
+/* Accordion */
+.acc-section{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1);margin-bottom:4px}
+.acc-section.open{margin-bottom:16px}
+.acc-inner{padding-top:12px}
+
+/* Divider */
+.divider{font-size:11px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:1.5px;margin:20px 0 10px;padding-bottom:7px;border-bottom:2px solid var(--coral);display:inline-block}
+.divider.navy{color:var(--navy);border-bottom-color:var(--navy)}
+
+/* Toast */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy-deep);color:#fff;padding:11px 24px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;opacity:0;transition:all .35s;pointer-events:none;z-index:999;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Font ctrl */
+.fontctrl{position:fixed;bottom:18px;right:18px;display:flex;gap:5px;z-index:90}
+.fontctrl button{width:36px;height:36px;border-radius:var(--radius-sm);border:1px solid var(--hairline);background:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;font-family:var(--font);color:var(--charcoal)}
+.fontctrl button:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Principles */
+.principles{display:grid;grid-template-columns:1fr;gap:11px;margin-bottom:14px}
+.principle{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);padding:14px 15px;display:flex;gap:12px;align-items:flex-start}
+.principle-num{flex-shrink:0;width:32px;height:32px;border-radius:8px;background:var(--coral-bg);color:var(--coral);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.principle h4{font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:4px;letter-spacing:-.01em}
+.principle p{font-size:.84rem;color:var(--charcoal);line-height:1.6}
+.principle p code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.78rem;color:var(--navy);font-family:var(--font);font-weight:600}
+
+/* Warnings */
+.warn-block{background:#fff;border:1px solid var(--hairline);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.warn-block h3{font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.warn-item{padding:10px 0;border-bottom:1px solid var(--hairline);font-size:.86rem;line-height:1.65;color:var(--charcoal)}
+.warn-item:last-child{border-bottom:none}
+.warn-item b{font-weight:700}
+.warn-item.red b{color:var(--coral)}
+.warn-item.amber b{color:#9A7520}
+.warn-item.navy b{color:var(--navy)}
+
+/* Mobile */
+@media(max-width:560px){
+  .hero{padding:30px 16px 26px}
+  .pcard-head{flex-wrap:wrap}
+  .section-num{width:38px;height:38px;font-size:15px}
+  .section-head h2{font-size:1.12rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">SH공사 · 미래전략 워크숍</div>
+    <h1>AI 2026 트렌드 &amp; 활용백과</h1>
+    <div class="subtitle">생성형AI는 도시와 공공에게 무엇을 이야기하는가</div>
+    <div class="hero-meta">
+      <span>📅 <b>5/29(목)</b> 15:30–16:30</span>
+      <span>📍 양재 엘타워</span>
+      <span>👤 <b>ITCL 김덕진 소장</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabbar">
+  <div class="tabs">
+    <button class="tab active" data-tab="demo">🎬 라이브 시연</button>
+    <button class="tab" data-tab="exp1">📱 체험 ① 이미지</button>
+    <button class="tab" data-tab="exp2">💡 체험 ② 발문</button>
+    <button class="tab" data-tab="apply">🏢 SH 실무 적용</button>
+    <button class="tab" data-tab="tips">📌 프롬프트 원칙</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ═══════════ DEMO ═══════════ -->
+<div class="panel active" id="panel-demo">
+  <div class="section-head">
+    <div class="section-num" style="background:var(--navy)">1</div>
+    <div>
+      <h2>라이브 시연 — “한 번의 요청, 다섯 가지 결과물”</h2>
+      <p>소장이 직접 시연합니다. <b>‘무엇이 돌아오는지’</b>만 봐주세요. 같은 프롬프트는 아래에 있어 워크숍 후 직접 해보실 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="info gold">
+    <b>지금 무엇을 보세요</b> — ① 한 번의 요청으로 몇 단계까지 스스로 가는지 ② AI가 어떤 도구를 스스로 골라 쓰는지 ③ 사람이 멈춰 개입해야 할 지점은 어디인지.
+  </div>
+
+  <div class="bigquote">
+    <div class="tag">REQUEST · 시연 프롬프트</div>
+    <h3>“서울시 청년 1인 가구의 최근 주거 현황을 공식 통계로 정리하고, 핵심 시사점 5가지를 정책 보고서 초안으로 작성해줘. 표·차트·요약 한 페이지까지 함께.”</h3>
+    <p>— 단 한 줄. 그 다음은 AI가 스스로 단계를 잇습니다.</p>
+  </div>
+
+  <div class="workflow">
+    <h3>AI가 자동으로 거치는 5단계</h3>
+    <div class="wf-steps">
+      <span class="wf-step">① 데이터 수집</span><span class="wf-arrow">→</span>
+      <span class="wf-step">② 추이 분석</span><span class="wf-arrow">→</span>
+      <span class="wf-step">③ 차트 시각화</span><span class="wf-arrow">→</span>
+      <span class="wf-step">④ 보고서 초안</span><span class="wf-arrow">→</span>
+      <span class="wf-step">⑤ 발표 슬라이드</span>
+    </div>
+  </div>
+
+  <div class="divider">워크숍 후 직접 따라하기</div>
+
+  <div class="app-links">
+    <a class="app-link gpt" href="https://chatgpt.com/" target="_blank">ChatGPT 에이전트 ↗</a>
+    <a class="app-link claude" href="https://claude.ai/" target="_blank">Claude ↗</a>
+    <a class="app-link gem" href="https://gemini.google.com/" target="_blank">Gemini ↗</a>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-navy">시연 1</span>
+      <span class="pcard-title">정책 리서치 + 보고서 한 흐름</span>
+      <span class="tool-pill">ChatGPT / Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">당신은 서울시 도시·주거 정책 전문 리서처입니다.
+
+다음 작업을 한 번에 수행해 주세요.
+
+1. 서울시 청년(만 19–34세) 1인 가구의 최근 5년 주거 현황을
+   공식 통계(통계청·서울시 열린데이터광장)에서 정리
+2. 거주 형태·주거 점유율·평균 면적·평균 임대료의 변화 추이를 표로
+3. 핵심 시사점 5가지 도출 (정책 함의 포함)
+4. 위 내용을 한 페이지 정책 보고서 초안으로 작성
+5. 마지막에 경영진 보고용 3줄 요약 추가
+
+형식: 표 + 본문 + 3줄 요약
+주의:
+- 모든 수치에 출처(기관·연도)를 함께 명시
+- 추정치는 [추정] 라벨</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-coral">시연 2</span>
+      <span class="pcard-title">위 보고서를 발표 슬라이드로 자동 전환</span>
+      <span class="tool-pill">Gamma / Claude</span>
+      <button class="copy-btn" onclick="copyFromCard(this)" title="복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">위 보고서를 바탕으로 SH공사 경영진 보고용
+프레젠테이션 10장으로 만들어 주세요.
+
+구성:
+1. 표지
+2. 한눈에 보는 청년 1인 가구 현황 (KPI 3개)
+3. 추이 차트 (점유 형태)
+4. 추이 차트 (평균 임대료)
+5. 권역별 격차
+6. 시사점 ①·②
+7. 시사점 ③·④·⑤
+8. 정책 방향 — 3가지 옵션 비교
+9. 다음 분기 액션 플랜
+10. Q&amp;A
+
+톤: 경영진 보고용, 간결, 숫자 중심
+색상: 차분한 네이비 + 골드 액센트</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>시연의 핵심 메시지</b> — “AI가 똑똑해서가 아니라, <b>사람이 한 번에 시킬 수 있게</b> 된 것이 변화입니다.” 우리의 자리는 ‘무엇을 시킬지’ + ‘어디서 멈출지’ 두 가지로 좁혀집니다.
+  </div>
+</div>
+
+<!-- ═══════════ EXP1 ═══════════ -->
+<div class="panel" id="panel-exp1">
+  <div class="section-head">
+    <div class="section-num" style="background:var(--coral)">2</div>
+    <div>
+      <h2>체험 ① — 이미지로 우리 부서의 ‘5년 뒤’ 그리기</h2>
+      <p>지금 폰을 꺼내 ChatGPT 또는 Gemini 앱을 열어 주세요. <b>3분이면 충분합니다.</b></p>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>왜 이미지부터?</b> — 정책은 글로 쓰지만, 시민은 ‘이미지’로 상상합니다. 글로 적힌 ‘좋은 도시’는 사람마다 다르게 읽히지만, 이미지 한 장은 ‘우리가 같은 그림을 보고 있는가’를 1분 만에 확인시켜 줍니다.
+  </div>
+
+  <div class="app-links">
+    <a class="app-link gpt" href="https://chatgpt.com/" target="_blank">ChatGPT 열기 ↗</a>
+    <a class="app-link gem" href="https://gemini.google.com/" target="_blank">Gemini 열기 ↗</a>
+  </div>
+
+  <div class="divider">따라하기 5단계</div>
+
+  <div class="steplist">
+    <div class="step-item"><div class="step-no">1</div><div class="step-text">폰에서 <b>ChatGPT</b> 또는 <b>Gemini</b> 앱을 엽니다. (앱이 없으면 위 링크로 웹 접속)</div></div>
+    <div class="step-item"><div class="step-no">2</div><div class="step-text">입력창의 <b>이미지/그림 아이콘</b>을 선택합니다.</div></div>
+    <div class="step-item"><div class="step-no">3</div><div class="step-text">아래 프롬프트를 <b>탭하여 복사</b>해서 붙여넣습니다.</div></div>
+    <div class="step-item"><div class="step-no">4</div><div class="step-text"><b>[부서명]</b> 자리에 본인의 부서/팀명을 넣어주세요. (예: 주거복지처)</div></div>
+    <div class="step-item"><div class="step-no">5</div><div class="step-text">결과 이미지를 <b>옆자리 분과 한 장씩 보여줍시다.</b></div></div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-coral">기본형</span>
+      <span class="pcard-title">2030년 우리 부서의 평범한 하루</span>
+      <span class="tool-pill">이미지 생성</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt prompt-emphasis" onclick="copyText(this)">2030년, SH공사 [부서명] 사무실의 어느 평범한 하루를 그려줘.
+직원들이 생성형 AI 도구와 자연스럽게 함께 일하고 있는 모습,
+회의실에는 도시·주거 데이터가 큰 화면에 시각화되어 있고,
+현장 직원은 태블릿으로 AI 비서와 대화하고 있다.
+사실적인 사진 스타일, 따뜻한 자연광, 16:9 비율.</div>
+    </div>
+  </div>
+
+  <div class="divider">응용 — 이렇게 바꿔보세요</div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-blue">응용 A</span>
+      <span class="pcard-title">민원이 몰리는 하루</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">2030년 SH공사 민원상담실의 ‘민원이 몰리는 하루’를 그려줘.
+직원 한 명이 AI 음성 비서와 동시에 대화하며 여러 민원을
+빠르게 처리하고 있고, 대형 화면에는 실시간 민원 분류 대시보드가 보인다.
+사실적인 사진 스타일, 따뜻하고 차분한 분위기, 16:9.</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-blue">응용 B</span>
+      <span class="pcard-title">재개발 주민 설명회 당일</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">2030년 서울의 어느 동 재개발 주민 설명회 현장을 그려줘.
+SH공사 직원이 AI로 즉시 생성된 ‘재개발 후 거리 모습’ 이미지와
+교통·일조량 시뮬레이션을 큰 화면에 보여주며 주민들과 대화하고 있다.
+따뜻한 자연광, 사실적인 사진 스타일, 16:9.</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-blue">응용 C</span>
+      <span class="pcard-title">현장 점검 나간 직원의 오후</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">2030년, SH공사 시설관리 직원이 임대주택 단지 현장 점검을 하고 있는 오후.
+태블릿으로 단지 도면을 보면서 AI가 자동 감지한 ‘점검 필요 지점’ 알림을
+확인하고, 음성으로 점검 일지를 받아쓰게 하고 있다.
+사실적인 사진 스타일, 따뜻한 오후 햇살, 16:9.</div>
+    </div>
+  </div>
+
+  <div class="info gold">
+    <b>한 번 더 해보고 싶다면</b> — 결과 이미지가 마음에 들지 않을 때는 “더 따뜻한 분위기로”, “사람 표정을 미소로”, “화면에 한국어가 보이게” 같은 <b>한 줄짜리 보완 지시</b>만 추가하세요. 다시 다 적을 필요 없습니다.
+  </div>
+</div>
+
+<!-- ═══════════ EXP2 ═══════════ -->
+<div class="panel" id="panel-exp2">
+  <div class="section-head">
+    <div class="section-num" style="background:var(--gold);color:var(--ink)">3</div>
+    <div>
+      <h2>체험 ② — 발문(發問) vs 질문(質問)</h2>
+      <p>같은 AI, 같은 5초, 다른 결과. <b>차이는 ‘어떻게 묻느냐’ 하나입니다.</b></p>
+    </div>
+  </div>
+
+  <div class="compare">
+    <div class="cmp q">
+      <div class="cmp-label">질문 (質問)</div>
+      <div class="cmp-headline">“정답을 찾는 물음”</div>
+      <ul>
+        <li>답이 있다고 전제</li>
+        <li>AI는 ‘가장 그럴듯한 답’ 하나를 반환</li>
+        <li>생각은 거기서 멈춤</li>
+        <li>위험: 평균적 답이 우리 현실과 어긋날 때</li>
+      </ul>
+    </div>
+    <div class="cmp b">
+      <div class="cmp-label">발문 (發問)</div>
+      <div class="cmp-headline">“생각을 여는 물음”</div>
+      <ul>
+        <li>답보다 ‘질문의 결’을 먼저 정렬</li>
+        <li>AI는 ‘우리가 보지 못한 각도’를 펼침</li>
+        <li>생각이 거기서 시작</li>
+        <li>강점: 정책은 결국 ‘좋은 질문’에서 출발</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>실험 주제</b> — 같은 주제 “<b>노후 공공임대주택 리모델링</b>”을 두 번 물어봅니다. 폰에서 ChatGPT 또는 Gemini에 그대로 붙여넣어 결과를 비교해 보세요.
+  </div>
+
+  <div class="divider">라운드 1 · 질문형 (먼저)</div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-navy">라운드 1</span>
+      <span class="pcard-title">익숙한 방식으로 묻기</span>
+      <span class="tool-pill">질문형</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">노후 공공임대주택을 리모델링할 때
+고려해야 할 좋은 방법을 알려줘.</div>
+    </div>
+  </div>
+
+  <div class="info navy" style="margin-top:-4px">
+    <b>예상되는 답</b> — 단열·창호·승강기·내부 인테리어 같은 표준 점검표. ‘일반적으로 옳은’ 답이지만, 우리 단지의 진짜 문제는 보이지 않습니다.
+  </div>
+
+  <div class="divider">라운드 2 · 발문형 (이번엔)</div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-coral">라운드 2</span>
+      <span class="pcard-title">묻는 방식만 바꿉니다</span>
+      <span class="tool-pill">발문형</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt prompt-emphasis" onclick="copyText(this)">노후 공공임대주택 리모델링에서,
+‘어떻게 잘 고칠까’가 아니라 — 우리가 표면적으로
+보지 못하는 본질적인 질문 5가지를 짚어줘.
+입주민의 삶 · 도시정책 · 재정 · 형평성 · 시간의 관점에서.
+각 질문이 왜 중요한지 한 줄로 같이 적어줘.</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>이때 AI가 돌려주는 것</b> — ‘우리 단지의 고령화 곡선과 리모델링 주기는 어떻게 만나는가’ 같은, <b>회의실에서 누군가는 떠올렸어야 할 질문들</b>을 AI가 먼저 꺼내줍니다.
+  </div>
+
+  <div class="divider">발문 만드는 4가지 패턴</div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-purple">패턴 1</span>
+      <span class="pcard-title">“우리가 놓치고 있는 본질적 질문”</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[주제]에서, ‘어떻게’가 아니라
+‘우리가 놓치고 있는 본질적 질문’ 5가지를 짚어줘.
+각 질문이 왜 중요한지 한 줄로 같이.</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-purple">패턴 2</span>
+      <span class="pcard-title">“반대편 시각으로 다시 보기”</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">우리가 [정책/사업]을 추진하는 입장이라면 보통 잘 안 보이는
+‘반대편(시민·세입자·소상공인·다음 세대)’ 시각에서의 우려 5가지를
+가장 날카로운 표현으로 꺼내줘.</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-purple">패턴 3</span>
+      <span class="pcard-title">“10년 뒤에서 거꾸로 보기”</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">2036년에 ‘[정책/사업]이 결국 실패했다’는 신문 기사를 쓴다면,
+어떤 헤드라인이 가능할까? 5개를 뽑고,
+각각 어떤 의사결정이 그 실패로 이어졌을지 역추적해줘.</div>
+    </div>
+  </div>
+
+  <div class="pcard">
+    <div class="pcard-head">
+      <span class="step-tag tag-purple">패턴 4</span>
+      <span class="pcard-title">“다른 도시는 어떻게 다른 답을 했나”</span>
+      <button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    </div>
+    <div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">한국 도시 정책이 [주제]를 다룰 때 흔히 쓰는 접근과,
+도쿄·싱가포르·빈·헬싱키가 같은 문제에 답한 방식의 차이를
+‘질문을 어떻게 다르게 던졌는가’ 관점에서 비교해줘.
+표 형태로.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ APPLY ═══════════ -->
+<div class="panel" id="panel-apply">
+  <div class="section-head">
+    <div class="section-num" style="background:var(--blue)">4</div>
+    <div>
+      <h2>SH 실무에 바로 — 6개 적용 영역</h2>
+      <p>내일 아침부터 쓸 수 있는 프롬프트들입니다. <b>카드를 탭</b>하면 해당 영역의 프롬프트가 펼쳐집니다.</p>
+    </div>
+  </div>
+
+  <div class="apply-grid">
+    <button class="apply-card" onclick="toggleApply('a1', this)" id="ac-a1">
+      <div class="apply-side" style="background:var(--blue)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:var(--blue)">01</div>
+        <div class="apply-name">민원 · 문서</div>
+        <div class="apply-desc">민원 답변 초안, 공문서 요약, 회의록 정리</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+    <button class="apply-card" onclick="toggleApply('a2', this)" id="ac-a2">
+      <div class="apply-side" style="background:var(--coral)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:var(--coral)">02</div>
+        <div class="apply-name">정책 · 기획</div>
+        <div class="apply-desc">정책 리서치, 해외사례 비교, 보고서 초안</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+    <button class="apply-card" onclick="toggleApply('a3', this)" id="ac-a3">
+      <div class="apply-side" style="background:var(--navy)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:var(--navy)">03</div>
+        <div class="apply-name">데이터 분석</div>
+        <div class="apply-desc">주거 수요, 인구 데이터, 트렌드 시각화</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+    <button class="apply-card" onclick="toggleApply('a4', this)" id="ac-a4">
+      <div class="apply-side" style="background:var(--gold)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:#9A7520">04</div>
+        <div class="apply-name">발표 · 시각화</div>
+        <div class="apply-desc">정책 인포그래픽, 발표 슬라이드 자동 생성</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+    <button class="apply-card" onclick="toggleApply('a5', this)" id="ac-a5">
+      <div class="apply-side" style="background:var(--magenta)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:var(--magenta)">05</div>
+        <div class="apply-name">시설 · 안전</div>
+        <div class="apply-desc">점검 기록 정리, 안전 예측, 유지보수</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+    <button class="apply-card" onclick="toggleApply('a6', this)" id="ac-a6">
+      <div class="apply-side" style="background:var(--purple)"></div>
+      <div class="apply-body">
+        <div class="apply-num" style="color:var(--purple)">06</div>
+        <div class="apply-name">주거복지 · 입주자</div>
+        <div class="apply-desc">입주자 가이드, FAQ, 다국어 안내</div>
+      </div>
+      <div class="apply-arrow">›</div>
+    </button>
+  </div>
+
+  <!-- A1 -->
+  <div class="acc-section" id="acc-a1"><div class="acc-inner">
+    <div class="divider">민원 · 문서</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-blue">P1</span><span class="pcard-title">민원 답변 초안 (정중·명확)</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 민원에 대한 SH공사 답변 초안을 작성해줘.
+
+[민원 내용 붙여넣기]
+
+조건:
+- 정중한 공공기관 문체
+- 사실 확인이 필요한 부분은 [확인필요] 표시
+- 근거 규정/지침이 있으면 함께 언급 (불확실하면 [근거확인필요])
+- 결론 → 근거 → 후속 절차 순서
+- 8줄 이내, 한 단락 + 한 표 가능</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-blue">P2</span><span class="pcard-title">긴 공문서 3줄 요약 + 액션 추출</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 공문 내용을 다음 형식으로 정리해줘.
+
+[공문 내용 붙여넣기]
+
+1. 핵심 3줄 요약
+2. 우리(수신 부서) 입장에서의 의미
+3. 필요한 액션 표
+   | 무엇을 | 누가 | 언제까지 | 우선순위 |
+4. 회신/보고가 필요하면 회신 1단락 초안</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-blue">P3</span><span class="pcard-title">회의록 → 액션 아이템 표</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 회의 녹취/메모를 다음 형식으로 정리해줘.
+
+[회의 내용 붙여넣기]
+
+1. 회의 한 줄 요약
+2. 핵심 결정 사항 (불릿)
+3. 액션 아이템 표 (담당자/기한/상태)
+4. 미결 이슈 (다음에 다시 논의)
+5. 다음 회의 추천 안건 3가지</div>
+    </div></div>
+  </div></div>
+
+  <!-- A2 -->
+  <div class="acc-section" id="acc-a2"><div class="acc-inner">
+    <div class="divider">정책 · 기획</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-coral">P1</span><span class="pcard-title">정책 리서치 한 페이지</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[정책 주제]에 대해 SH공사 의사결정용 한 페이지 리서치를 작성해줘.
+
+구성:
+1. 현황 (수치 3개, 출처 명시)
+2. 국내 비교 (수도권 다른 지자체/공사)
+3. 해외 사례 (도쿄·싱가포르·빈·헬싱키 중 2곳)
+4. 우리에게 주는 시사점 3가지
+5. 추진 시 예상 리스크 3가지
+
+원칙:
+- 모든 수치에 출처 [기관·연도] 명시
+- 불확실한 부분은 [확인필요]
+- 한 페이지 분량</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-coral">P2</span><span class="pcard-title">옵션 비교 매트릭스</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[과제]에 대한 추진 옵션을 3가지로 정리하고,
+다음 5개 축으로 비교 매트릭스를 만들어줘.
+
+축: ① 재정 부담 ② 도입 속도 ③ 입주민 영향
+   ④ 정책 정합성 ⑤ 리스크
+
+각 옵션마다 한 줄 설명 + 5축별 ★1~5 점수 + 한 줄 코멘트.
+마지막에 ‘이 옵션을 추천하는 조건’을 한 줄로.</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-coral">P3</span><span class="pcard-title">정책 발문 — 본질적 질문 5개</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[정책 주제]를 추진하기 전에,
+‘어떻게 잘 할까’가 아니라
+‘우리가 표면적으로 보지 못하는 본질적인 질문’ 5가지를 꺼내줘.
+
+관점: 입주민 / 도시정책 / 재정 / 형평성 / 시간
+각 질문이 왜 중요한지 한 줄로 같이 적어줘.</div>
+    </div></div>
+  </div></div>
+
+  <!-- A3 -->
+  <div class="acc-section" id="acc-a3"><div class="acc-inner">
+    <div class="divider">데이터 분석</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-navy">P1</span><span class="pcard-title">엑셀 데이터 자동 분석 + 시각화</span><span class="tool-pill">파일 첨부</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">첨부한 데이터를 분석해줘. (엑셀 파일 첨부 후 전송)
+
+1. 데이터 한 줄 요약 (무슨 자료인지)
+2. 핵심 KPI 3개와 값
+3. 눈에 띄는 추이/이상치 3가지
+4. 적절한 차트 2장 추천 + 차트 생성
+5. 의사결정자에게 보여줄 ‘한 줄 결론’
+
+주의: 추정치는 [추정] 표시, 데이터에 없는 수치는 만들지 말 것</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-navy">P2</span><span class="pcard-title">권역별 비교 분석</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">서울 25개 자치구의 [지표명] 데이터를 권역별로 묶어
+다음을 정리해줘.
+
+1. 권역별 평균과 편차
+2. 평균에서 크게 벗어난 구 Top 3 (양/음 각각)
+3. 그 차이가 발생하는 가능한 원인 3가지
+4. SH공사가 개입 가능한 지점 2가지
+
+데이터가 부족하면 어떤 자료가 더 필요한지 명시해줘.</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-navy">P3</span><span class="pcard-title">트렌드 한눈에 — 5년 추이 요약</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[지표명]의 최근 5년 추이를 정리해줘.
+
+1. 연도별 표 (수치 + 전년 대비 증감률)
+2. 라인 차트 (가능하면 생성)
+3. 가장 큰 변동이 일어난 시점과 추정 원인
+4. 향후 1년 전망 [추정] 표시
+5. SH공사 관점의 시사점 3줄
+
+모든 수치에 출처 명시.</div>
+    </div></div>
+  </div></div>
+
+  <!-- A4 -->
+  <div class="acc-section" id="acc-a4"><div class="acc-inner">
+    <div class="divider">발표 · 시각화</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-gold">P1</span><span class="pcard-title">보고서 → 10장 발표 슬라이드</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 보고서를 SH공사 경영진 보고용 10장 슬라이드로 변환해줘.
+
+[보고서 본문 붙여넣기]
+
+구성:
+1. 표지 (제목 + 부제 + 보고자)
+2. Executive Summary (3줄)
+3. 배경 (수치 1개 강조)
+4. 현황 (KPI 3개)
+5. 문제 정의
+6. 옵션 A
+7. 옵션 B
+8. 권고안
+9. 실행 로드맵 (90일/180일/1년)
+10. 리스크 + 모니터링
+
+톤: 경영진 보고용, 텍스트 최소, 숫자 중심
+색상: 네이비 + 골드 액센트</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-gold">P2</span><span class="pcard-title">시민 안내용 카드뉴스 6장</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[정책/사업명]에 대해, 시민이 SNS로 1분 안에 이해할 수 있는
+인포그래픽 카드뉴스 6장 시나리오를 만들어줘.
+
+각 장:
+- 헤드라인 (10자 이내)
+- 한 줄 설명
+- 핵심 숫자 1개
+- 사용할 아이콘/이미지 컨셉
+
+마지막 장: 신청 방법 또는 자세히 보기 안내.
+어조: 따뜻하고 친근하게, 전문 용어 최소화.</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-gold">P3</span><span class="pcard-title">현장 점검용 1페이지 요약</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 자료를 현장 직원이 들고 다닐 수 있는
+A4 1페이지 요약본으로 만들어줘.
+
+[자료 붙여넣기]
+
+레이아웃:
+- 상단: 핵심 메시지 1줄 (굵게)
+- 좌측: 체크리스트 (5–7개)
+- 우측: 자주 듣는 질문 + 표준 답변 3개
+- 하단: 비상 연락처 + 참고 규정
+
+폰트 크기는 노안도 읽을 수 있게 11pt 이상 권장.</div>
+    </div></div>
+  </div></div>
+
+  <!-- A5 -->
+  <div class="acc-section" id="acc-a5"><div class="acc-inner">
+    <div class="divider">시설 · 안전</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-magenta">P1</span><span class="pcard-title">점검 일지 자동 정리</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">현장 직원이 휴대폰에 받아쓴 점검 메모를
+표준 점검 일지로 정리해줘.
+
+[메모 붙여넣기]
+
+형식:
+1. 점검 일시/장소/점검자
+2. 점검 항목 표 (항목/상태/조치 필요 여부/메모)
+3. 즉시 조치 항목 + 우선순위
+4. 후속 점검이 필요한 항목과 권장 일정
+5. 안전사고 가능성이 의심되면 [경고] 표시</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-magenta">P2</span><span class="pcard-title">노후 단지 리스크 매트릭스</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[단지명/연도] 정보를 바탕으로
+이 단지의 시설 리스크 매트릭스를 만들어줘.
+
+축: 발생 가능성(High/Med/Low) × 영향도(High/Med/Low)
+항목: 전기·소방·승강기·구조·누수·외벽·노후배관 등
+
+각 항목마다:
+- 추정 근거 (연식·계절·과거 사례)
+- 권장 조치 시기
+- 예상 비용 [추정]
+
+모르는 부분은 [확인필요] 표시.</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-magenta">P3</span><span class="pcard-title">유지보수 일정 최적화</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 유지보수 작업 목록을 다음 기준으로 우선순위화하고
+연간 일정으로 배치해줘.
+
+[작업 목록 붙여넣기]
+
+기준:
+1. 입주민 영향 (정도)
+2. 안전 리스크
+3. 계절 적합성 (도장·방수 등은 우기 회피)
+4. 예산 분기 배분
+
+산출물: 분기별 일정표 + 우선순위 근거 + 함께 묶어 처리하면
+비용 절감되는 작업 추천</div>
+    </div></div>
+  </div></div>
+
+  <!-- A6 -->
+  <div class="acc-section" id="acc-a6"><div class="acc-inner">
+    <div class="divider">주거복지 · 입주자</div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-purple">P1</span><span class="pcard-title">입주자 가이드 — 쉬운 말 버전</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 공공임대주택 입주 안내문을
+‘처음 입주하는 어르신·외국인 입주자’ 도 이해할 수 있는
+쉬운 말로 다시 써줘.
+
+[원본 안내문 붙여넣기]
+
+원칙:
+- 한 문장 25자 이내
+- 전문 용어는 ‘쉬운 말 (괄호: 정식 용어)’ 형태
+- 단계는 번호로
+- 자주 헷갈리는 부분은 ‘⚠️ 자주 묻는 질문’ 박스로
+- 끝에 ‘문의처’ 명시</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-purple">P2</span><span class="pcard-title">FAQ 자동 생성 (자주 묻는 30선)</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">[임대주택 유형]의 입주자가 자주 물어볼 만한
+질문 30개를 뽑고, 각 질문에 대한 표준 답변을 작성해줘.
+
+카테고리:
+- 신청/입주 절차
+- 임대료/관리비
+- 시설 이용/하자보수
+- 재계약/퇴거
+- 분쟁·민원
+
+각 답변:
+- 3줄 이내
+- 근거가 되는 규정/지침은 ‘※ 참고’ 로 명시
+- 확정되지 않은 부분은 [확인필요]</div>
+    </div></div>
+    <div class="pcard"><div class="pcard-head"><span class="step-tag tag-purple">P3</span><span class="pcard-title">다국어 안내문 (영·중·베트남어)</span><button class="copy-btn" onclick="copyFromCard(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button></div><div class="pcard-body">
+      <div class="prompt" onclick="copyText(this)">아래 안내문을 한국어 + 영어 + 중국어(간체) + 베트남어로 번역하고,
+각 언어 버전을 나란히 비교할 수 있게 정리해줘.
+
+[원문 붙여넣기]
+
+원칙:
+- 원어민이 자연스럽게 읽히도록
+- 행정 용어는 그 나라 일반인이 알아들을 수 있는 표현으로
+- 모든 언어에서 한 문장 25자(영어 기준 12단어) 이내
+- 표 형태: | 한국어 | 영어 | 중국어 | 베트남어 |</div>
+    </div></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ TIPS ═══════════ -->
+<div class="panel" id="panel-tips">
+  <div class="section-head">
+    <div class="section-num" style="background:var(--navy)">5</div>
+    <div>
+      <h2>공공 리더를 위한 프롬프트 5대 원칙</h2>
+      <p>같은 AI · 같은 5초 · 다른 결과. <b>10배 다른 결과를 만드는 5가지</b>입니다.</p>
+    </div>
+  </div>
+
+  <div class="info">
+    <b>핵심 메시지</b> — 프롬프트는 ‘코딩’이 아닙니다. <b>‘일을 시키는 언어’</b>입니다. 아래 5가지만 기억하면, 결과가 달라집니다.
+  </div>
+
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-num">01</div>
+      <div>
+        <h4>역할을 부여하라</h4>
+        <p>“당신은 <code>서울시 도시·주거 정책 전문 리서처</code>입니다.” — 이 한 줄이 답의 깊이를 바꿉니다. 막연한 ‘AI에게 물어보기’가 아니라, ‘특정 분야 전문가에게 의뢰하기’가 됩니다.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">02</div>
+      <div>
+        <h4>맥락을 제공하라</h4>
+        <p>“이 자료는 SH공사 임대주택 입주자 대상이며, 평균 연령은 60대 이상입니다.” — 맥락 한 줄로 어조·용어·예시가 전부 바뀝니다. AI는 ‘평균’을 답하지만, 우리는 ‘우리 현장’이 필요합니다.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">03</div>
+      <div>
+        <h4>출력 형식을 지정하라</h4>
+        <p>“표로”, “3줄 요약으로”, “A4 한 페이지로”. 형식을 안 정하면 AI는 길고 평범한 글을 돌려줍니다. 보고서·발표용으로 바로 쓸 형식을 먼저 정해 주세요.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">04</div>
+      <div>
+        <h4>제약 조건을 명시하라</h4>
+        <p>“추정치는 <code>[추정]</code> 표시”, “확인 필요한 부분은 <code>[확인필요]</code>”, “모든 수치에 출처 명시”. 이 세 줄만 추가해도 ‘그럴듯한 거짓말’이 크게 줄어듭니다.</p>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">05</div>
+      <div>
+        <h4>검증을 요청하라</h4>
+        <p>“이 분석에서 틀릴 수 있는 부분을 스스로 지적해줘.” — 마지막에 이 한 줄을 붙이면, AI는 자기가 약한 지점을 먼저 알려줍니다. 사람의 검토 포인트가 명확해집니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">공공기관에서 특히 주의할 3가지</div>
+
+  <div class="warn-block">
+    <div class="warn-item red">
+      <b>① 환각(Hallucination)</b><br>
+      AI는 ‘모르겠다’ 대신 <b>그럴듯하게 지어낸 답</b>을 자신 있게 말할 수 있습니다. 법령 조문, 통계 수치, 사례명 — 원본 데이터와 반드시 교차 검증하세요.
+    </div>
+    <div class="warn-item amber">
+      <b>② 개인정보 · 민감 데이터</b><br>
+      입주자 이름·주소·주민번호·연락처 등은 외부 AI에 절대 입력 금지. 익명화하거나, 기관 내부 승인된 환경에서만 사용하세요.
+    </div>
+    <div class="warn-item navy">
+      <b>③ AI의 결론 ≠ 최종 결론</b><br>
+      AI는 <b>초안을 만들 뿐</b>, 정책·민원·예산 판단은 사람이 합니다. ‘AI가 그렇다고 했다’는 의사결정 근거가 아닙니다.
+    </div>
+  </div>
+
+  <div class="info gold">
+    <b>오늘 가져갈 한 문장</b> — “AI는 사람의 전문성을 <b>대체</b>하지 않고 <b>증폭</b>한다. 그 사이를 잇는 한 가지가 <b>발문(發問)</b>이다.”
+  </div>
+</div>
+
+</div><!-- /.main -->
+
+<div class="toast" id="toast">복사되었습니다 ✓</div>
+<div class="fontctrl">
+  <button onclick="changeFontSize(-1)">A-</button>
+  <button onclick="changeFontSize(1)">A+</button>
+</div>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// Apply accordion
+function toggleApply(id, card){
+  const acc = document.getElementById('acc-'+id);
+  const isOpen = acc.classList.contains('open');
+  document.querySelectorAll('.acc-section').forEach(a=>{a.classList.remove('open');a.style.maxHeight='0'});
+  document.querySelectorAll('.apply-card').forEach(c=>c.classList.remove('active'));
+  if(!isOpen){
+    acc.classList.add('open');
+    acc.style.maxHeight = acc.scrollHeight + 'px';
+    card.classList.add('active');
+    setTimeout(()=>acc.scrollIntoView({behavior:'smooth',block:'nearest'}),120);
+  }
+}
+
+// Copy
+function copyText(el){
+  const t = el.textContent.replace('탭하여 복사','').trim();
+  navigator.clipboard.writeText(t).then(()=>showToast());
+}
+function copyFromCard(btn){
+  const card = btn.closest('.pcard');
+  const p = card.querySelector('.prompt');
+  if(p){
+    navigator.clipboard.writeText(p.textContent.replace('탭하여 복사','').trim()).then(()=>{
+      btn.classList.add('copied');
+      showToast();
+      setTimeout(()=>btn.classList.remove('copied'),1500);
+    });
+  }
+}
+
+let toastTimer;
+function showToast(){
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+// Font size
+let cur = 15;
+function changeFontSize(d){
+  cur = Math.max(12, Math.min(20, cur+d));
+  document.body.style.fontSize = cur + 'px';
+}
+</script>
+</body>
+</html>
